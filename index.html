@@ -195,14 +195,101 @@
   .about .portrait-wrap{left:35%;width:47%;height:87%}
   .about .tech-orbit{right:1%;width:30%}
 }
+/* Mobile about section: natural content flow, no portrait or vacant photo area. */
 @media(max-width:760px){
-  .about{min-height:135svh;padding-bottom:61vh;justify-content:flex-start}
-  .about .about-copy{max-width:100%;z-index:5}
-  .about .portrait-wrap{left:0;right:auto;bottom:0;width:83%;height:60vh}
-  .about .portrait{object-position:center bottom;filter:grayscale(1) contrast(1.02) brightness(1.02)}
-  .about .tech-orbit{top:auto;bottom:14vh;right:1.5%;width:31%;grid-template-columns:1fr;gap:13px 0;opacity:.91}
-  .about .tech-token{font-size:clamp(9px,2.4vw,12px);gap:5px}
-  .about .tech-token svg{width:19px;height:19px}
+  .about{
+    min-height:0;
+    height:auto;
+    padding:clamp(70px,13vw,96px) clamp(20px,5vw,36px) 44px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    align-items:stretch;
+    gap:0;
+  }
+  .about .portrait-wrap{display:none}
+  .about .about-copy{
+    order:1;
+    width:100%;
+    max-width:100%;
+    z-index:3;
+  }
+  .about .service-list{
+    width:100%;
+    max-width:none;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px 10px;
+    margin-top:26px;
+  }
+  .about .service-item{
+    min-width:0;
+    font-size:clamp(11px,2.9vw,14px);
+    line-height:1.4;
+    white-space:normal;
+    gap:8px;
+  }
+  .about .service-icon{width:20px;height:20px;min-width:20px}
+  .about .tech-orbit{
+    order:2;
+    position:relative;
+    inset:auto;
+    top:auto;
+    right:auto;
+    bottom:auto;
+    left:auto;
+    transform:none;
+    width:100%;
+    max-width:420px;
+    margin:28px auto 0;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:center;
+    justify-items:start;
+    gap:20px 12px;
+    z-index:4;
+  }
+  .about .tech-token,
+  .about .tech-token.chatgpt,
+  .about .tech-token.codex,
+  .about .tech-token.github,
+  .about .tech-token.cloudflare,
+  .about .tech-token.netlify{
+    position:static;
+    transform:none;
+    font-size:clamp(11px,3vw,14px);
+    gap:7px;
+    max-width:100%;
+    white-space:nowrap;
+  }
+  .about .tech-token svg{
+    flex:0 0 24px;
+    width:24px;
+    height:24px;
+  }
+  .about .tech-token.netlify{
+    grid-column:1/-1;
+    justify-self:center;
+  }
+  .about #neural-network{
+    width:100%;
+    height:100%;
+    top:0;
+    right:0;
+    opacity:.32;
+    mask-image:linear-gradient(to bottom,transparent 0%,black 22%,black 85%,transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,black 22%,black 85%,transparent 100%);
+  }
+  .about.neural-visible #neural-network{opacity:.42}
+}
+@media(max-width:360px){
+  .about .tech-orbit{gap:17px 7px}
+  .about .tech-token,
+  .about .tech-token.chatgpt,
+  .about .tech-token.codex,
+  .about .tech-token.github,
+  .about .tech-token.cloudflare,
+  .about .tech-token.netlify{font-size:10px;gap:5px}
+  .about .tech-token svg{flex-basis:21px;width:21px;height:21px}
 }
 
 </style><style>
